@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razzan Arsyi Hendrawan | Siswa TKJ &amp; IT Support Enthusiast</title>
+    <!-- Memuat Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Plus Jakarta Sans & Inter dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Memuat Ikon Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Konfigurasi Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        card: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+
+    <!-- 1. Navigasi (Navbar) Tetap di Atas dengan Glassmorphism -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo / Nama -->
+                <a href="#beranda" class="text-lg md:text-xl font-display font-bold tracking-tight text-white flex items-center gap-2.5 group">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center text-white text-sm font-extrabold shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+                        RH
+                    </span>
+                    <span>Razzan<span class="text-indigo-400">.tkj</span></span>
+                </a>
+
+                <!-- Tautan Navigasi Desktop -->
+                <nav class="hidden md:flex items-center space-x-7">
+                    <a href="#beranda" class="text-sm font-medium text-slate-300 hover:text-indigo-400 transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-sm font-medium text-slate-300 hover:text-indigo-400 transition-colors">Tentang</a>
+                    <a href="#pengalaman" class="text-sm font-medium text-slate-300 hover:text-indigo-400 transition-colors">Pengalaman</a>
+                    <a href="#keahlian" class="text-sm font-medium text-slate-300 hover:text-indigo-400 transition-colors">Keahlian</a>
+                    <a href="#proyek" class="text-sm font-medium text-slate-300 hover:text-indigo-400 transition-colors">Sorotan</a>
+                    <a href="#roadmap" class="text-sm font-medium text-slate-300 hover:text-indigo-400 transition-colors">Target</a>
+                    <a href="#kontak" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow-md shadow-indigo-500/20 transition-all hover:-translate-y-0.5">
+                        Kontak
+                    </a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 pt-2 pb-4 space-y-1 shadow-xl">
+            <a href="#beranda" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-indigo-400 transition-colors">Beranda</a>
+            <a href="#tentang" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-indigo-400 transition-colors">Tentang</a>
+            <a href="#pengalaman" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-indigo-400 transition-colors">Pengalaman</a>
+            <a href="#keahlian" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-indigo-400 transition-colors">Keahlian</a>
+            <a href="#proyek" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-indigo-400 transition-colors">Sorotan</a>
+            <a href="#roadmap" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-indigo-400 transition-colors">Target</a>
+            <a href="#kontak" class="mobile-link block px-3 py-2.5 mt-2 text-center rounded-xl text-base font-medium text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section id="beranda" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+            <!-- Efek Cahaya Latar Belakang -->
+            <div class="absolute top-16 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-indigo-600/20 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+            <div class="absolute bottom-0 right-10 w-[320px] h-[320px] bg-blue-600/15 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- Badge Status & Lokasi -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    XII TKJ 1 &bull; SMK Yadika Tanjungsari &bull; Sumedang, Jawa Barat
+                </div>
+
+                <!-- Sapaan & Nama -->
+                <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight mb-5">
+                    Halo, saya <br class="sm:hidden" />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-400 to-cyan-300">Razzan Arsyi Hendrawan</span>
+                </h1>
+
+                <!-- Peran -->
+                <p class="text-lg sm:text-xl md:text-2xl font-semibold text-slate-300 mb-6">
+                    Siswa Teknik Komputer dan Jaringan (TKJ) <span class="hidden sm:inline text-slate-600">|</span> <br class="sm:hidden" /> IT Support &amp; Network Enthusiast
+                </p>
+
+                <!-- Subheadline -->
+                <p class="max-w-3xl mx-auto text-base sm:text-lg text-slate-400 leading-relaxed mb-10">
+                    Siswa SMK Yadika Tanjungsari jurusan Teknik Komputer dan Jaringan yang berfokus pada dukungan teknis (IT Support), manajemen jaringan, penyiapan perangkat konferensi video, dan administrasi digital.
+                </p>
+
+                <!-- Tombol Aksi Utama -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#pengalaman" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <span>Lihat Pengalaman</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#kontak" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-slate-600 text-slate-200 font-semibold transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>Hubungi Saya</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Bagian Tentang Saya -->
+        <section id="tentang" class="py-20 md:py-28 bg-slate-900/40 border-y border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <h2 class="text-sm font-semibold uppercase tracking-widest text-indigo-400 mb-2">Profil Singkat</h2>
+                    <h3 class="font-display text-3xl md:text-4xl font-bold text-white">Tentang Saya</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Visual Avatar / Kartu Identitas Abstrak -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative group w-full max-w-sm">
+                            <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-600 via-blue-600 to-cyan-400 rounded-3xl blur opacity-25 group-hover:opacity-45 transition duration-500"></div>
+                            <div class="relative p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-6">
+                                <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500/20 to-blue-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-4xl font-display font-extrabold shadow-inner">
+                                    RH
+                                </div>
+                                <div class="text-center space-y-1">
+                                    <h4 class="text-xl font-bold text-white">Razzan Arsyi Hendrawan</h4>
+                                    <p class="text-sm text-indigo-400 font-medium">XII TKJ 1 &bull; Angkatan 2026</p>
+                                </div>
+                                <div class="space-y-3 pt-4 border-t border-slate-800 text-sm text-slate-300">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-indigo-400">
+                                            <i class="fa-solid fa-graduation-cap"></i>
+                                        </span>
+                                        <span>SMK Yadika Tanjungsari – Sumedang</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </span>
+                                        <span>Sumedang / Jatinangor, Jawa Barat</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-cyan-400">
+                                            <i class="fa-solid fa-shield-halved"></i>
+                                        </span>
+                                        <span>Alumni PKL Satbrimob Polda Jabar</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Deskripsi -->
+                    <div class="lg:col-span-7 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+                        <h4 class="font-display text-2xl font-bold text-white">
+                            Menggabungkan fondasi Teknik Komputer dan Jaringan dengan etos kerja instansi yang disiplin.
+                        </h4>
+                        <p>
+                            Saya adalah siswa kelas XII Teknik Komputer dan Jaringan (TKJ) di <strong class="text-white">SMK Yadika Tanjungsari – Sumedang</strong>. Selama menempuh pendidikan, saya mempelajari dasar komputer, jaringan, pengelolaan perangkat keras dan perangkat lunak, serta fundamental teknologi informasi.
+                        </p>
+                        <p>
+                            Pada periode <strong class="text-white">September hingga November 2026</strong>, saya melaksanakan Praktik Kerja Lapangan (PKL) di <strong class="text-white">Satuan Brimob Polda Jawa Barat</strong> pada bagian <strong class="text-white">Kantor Urusan Tata Usaha (Urtu)</strong>. Di sana, saya menerapkan ilmu TKJ secara langsung dalam penyiapan rapat daring dan dukungan teknis, sekaligus membantu tata kelola administrasi.
+                        </p>
+                        <p>
+                            Pengalaman ini membentuk karakter kerja saya dalam hal <span class="text-indigo-300 font-medium">disiplin waktu, ketelitian, tanggung jawab, komunikasi formal,</span> serta <span class="text-indigo-300 font-medium">menjaga kerahasiaan informasi</span> instansi.
+                        </p>
+
+                        <!-- Nilai Utama -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3">
+                            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
+                                <div class="text-xl sm:text-2xl font-bold text-indigo-400">3 Bulan</div>
+                                <div class="text-xs sm:text-sm text-slate-400 mt-1">Pengalaman PKL</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
+                                <div class="text-xl sm:text-2xl font-bold text-blue-400">IT Support</div>
+                                <div class="text-xs sm:text-sm text-slate-400 mt-1">&amp; Jaringan Dasar</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center col-span-2 sm:col-span-1">
+                                <div class="text-xl sm:text-2xl font-bold text-cyan-400">Disiplin</div>
+                                <div class="text-xs sm:text-sm text-slate-400 mt-1">&amp; Kerahasiaan Data</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Bagian Pengalaman (Experience / PKL) -->
+        <section id="pengalaman" class="py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <h2 class="text-sm font-semibold uppercase tracking-widest text-indigo-400 mb-2">Rekam Jejak</h2>
+                    <h3 class="font-display text-3xl md:text-4xl font-bold text-white">Pengalaman Praktik Kerja Lapangan</h3>
+                </div>
+
+                <!-- Header Pengalaman Utama -->
+                <div class="max-w-5xl mx-auto rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 lg:p-10 shadow-xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-3">
+                                <i class="fa-solid fa-briefcase"></i> Praktik Kerja Lapangan (PKL)
+                            </div>
+                            <h4 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                                Satuan Brimob Polda Jawa Barat
+                            </h4>
+                            <p class="text-indigo-400 font-medium mt-1">
+                                Unit Penempatan: Kantor Urusan Tata Usaha (Urtu) &bull; Jatinangor, Sumedang
+                            </p>
+                        </div>
+                        <div class="md:text-right shrink-0">
+                            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm font-medium text-slate-300">
+                                <i class="fa-regular fa-calendar text-indigo-400"></i>
+                                7 September 2026 – 30 November 2026
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Timeline / Kartu Tanggung Jawab Utama -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Tanggung Jawab 1 -->
+                        <div class="p-6 rounded-2xl bg-slate-950/70 border border-slate-800/80 hover:border-indigo-500/40 transition-all duration-300 flex flex-col">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <h5 class="text-lg font-bold text-white mb-2">Dukungan Teknis &amp; Rapat Daring (Zoom)</h5>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Menyiapkan laptop, proyektor/TV, webcam, audio mixer, mikrofon, kabel HDMI, koneksi jaringan (LAN/Wi-Fi), serta mengatur dan menguji audio/video di aplikasi Zoom untuk rapat resmi petugas.
+                            </p>
+                        </div>
+
+                        <!-- Tanggung Jawab 2 -->
+                        <div class="p-6 rounded-2xl bg-slate-950/70 border border-slate-800/80 hover:border-blue-500/40 transition-all duration-300 flex flex-col">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <h5 class="text-lg font-bold text-white mb-2">Pemecahan Masalah (Troubleshooting)</h5>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Mengatasi kendala teknis secara bertahap seperti gema atau suara tidak terdengar, koneksi Wi-Fi tidak stabil (beralih ke kabel LAN), dan masalah tampilan layar/proyektor.
+                            </p>
+                        </div>
+
+                        <!-- Tanggung Jawab 3 -->
+                        <div class="p-6 rounded-2xl bg-slate-950/70 border border-slate-800/80 hover:border-cyan-500/40 transition-all duration-300 flex flex-col">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-folder-open"></i>
+                            </div>
+                            <h5 class="text-lg font-bold text-white mb-2">Administrasi &amp; Pengarsipan</h5>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Membantu pencatatan surat masuk/keluar di buku agenda, distribusi surat melalui buku ekspedisi, pengetikan, pemindaian, penggandaan, dan pengarsipan dokumen secara tertib.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Bagian Keahlian (Skills) -->
+        <section id="keahlian" class="py-20 md:py-28 bg-slate-900/40 border-y border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <h2 class="text-sm font-semibold uppercase tracking-widest text-indigo-400 mb-2">Kompetensi</h2>
+                    <h3 class="font-display text-3xl md:text-4xl font-bold text-white">Keahlian Teknis &amp; Non-Teknis</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                    <!-- Kategori Teknis (Hard Skills) -->
+                    <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800 space-y-6">
+                        <div class="flex items-center gap-3 pb-4 border-b border-slate-800">
+                            <span class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-microchip"></i>
+                            </span>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Keahlian Teknis</h4>
+                                <p class="text-xs text-slate-400">Hard Skills</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-4 hover:border-indigo-500/40 transition-colors">
+                                <i class="fa-solid fa-network-wired text-indigo-400 text-lg mt-1"></i>
+                                <div>
+                                    <h5 class="font-semibold text-white">Komputer &amp; Jaringan Dasar</h5>
+                                    <p class="text-sm text-slate-400 mt-0.5">Kabel LAN, Wi-Fi, dan pemecahan masalah (troubleshooting) koneksi.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-4 hover:border-indigo-500/40 transition-colors">
+                                <i class="fa-solid fa-server text-blue-400 text-lg mt-1"></i>
+                                <div>
+                                    <h5 class="font-semibold text-white">Administrasi Infrastruktur &amp; Sistem Jaringan</h5>
+                                    <p class="text-sm text-slate-400 mt-0.5">Pengelolaan perangkat, instalasi, serta pembaruan aplikasi sistem.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-4 hover:border-indigo-500/40 transition-colors">
+                                <i class="fa-solid fa-sliders text-cyan-400 text-lg mt-1"></i>
+                                <div>
+                                    <h5 class="font-semibold text-white">Konfigurasi Konferensi Video</h5>
+                                    <p class="text-sm text-slate-400 mt-0.5">Pengaturan Zoom, audio mixer, mikrofon, webcam, dan proyektor/HDMI.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-4 hover:border-indigo-500/40 transition-colors">
+                                <i class="fa-solid fa-file-lines text-emerald-400 text-lg mt-1"></i>
+                                <div>
+                                    <h5 class="font-semibold text-white">Aplikasi Perkantoran &amp; Pengolahan Dokumen</h5>
+                                    <p class="text-sm text-slate-400 mt-0.5">Pengolahan kata (Word Processing), pemindaian (scanning), dan pengarsipan.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kategori Non-Teknis (Soft Skills) -->
+                    <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800 space-y-6">
+                        <div class="flex items-center gap-3 pb-4 border-b border-slate-800">
+                            <span class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-user-check"></i>
+                            </span>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Keahlian Non-Teknis</h4>
+                                <p class="text-xs text-slate-400">Soft Skills</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-4 hover:border-blue-500/40 transition-colors">
+                                <i class="fa-regular fa-clock text-indigo-400 text-lg mt-1"></i>
+                                <div>
+                                    <h5 class="font-semibold text-white">Disiplin &amp; Manajemen Waktu</h5>
+                                    <p class="text-sm text-slate-400 mt-0.5">Terbiasa tepat waktu dan mengikuti tata tertib serta jadwal kerja instansi.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-4 hover:border-blue-500/40 transition-colors">
+                                <i class="fa-solid fa-lightbulb text-amber-400 text-lg mt-1"></i>
+                                <div>
+                                    <h5 class="font-semibold text-white">Pemecahan Masalah di Bawah Tekanan</h5>
+                                    <p class="text-sm text-slate-400 mt-0.5">Tetap tenang dan sistematis saat menangani gangguan teknis menjelang acara.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-4 hover:border-blue-500/40 transition-colors">
+                                <i class="fa-solid fa-comments text-blue-400 text-lg mt-1"></i>
+                                <div>
+                                    <h5 class="font-semibold text-white">Komunikasi Formal &amp; Kerja Sama Tim</h5>
+                                    <p class="text-sm text-slate-400 mt-0.5">Berkomunikasi sopan dan jelas dengan pimpinan, pembimbing, dan rekan kerja.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-4 hover:border-blue-500/40 transition-colors">
+                                <i class="fa-solid fa-lock text-cyan-400 text-lg mt-1"></i>
+                                <div>
+                                    <h5 class="font-semibold text-white">Kerahasiaan Informasi &amp; Ketelitian</h5>
+                                    <p class="text-sm text-slate-400 mt-0.5">Menjaga keamanan dokumen internal serta teliti dalam pencatatan administrasi.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Bagian Sorotan Pengalaman / Proyek Pilihan -->
+        <section id="proyek" class="py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <h2 class="text-sm font-semibold uppercase tracking-widest text-indigo-400 mb-2">Portofolio Kegiatan</h2>
+                    <h3 class="font-display text-3xl md:text-4xl font-bold text-white">Sorotan Pengalaman Pilihan</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <article class="group rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden hover:border-indigo-500/50 transition-all duration-300 hover:-translate-y-1 flex flex-col shadow-lg">
+                        <div class="h-48 bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 flex items-center justify-center relative overflow-hidden border-b border-slate-800">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(99,102,241,0.2),transparent_60%)]"></div>
+                            <i class="fa-solid fa-video text-6xl text-indigo-400/90 group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h4 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors mb-2">
+                                Setup &amp; Operator Rapat Daring (Zoom)
+                            </h4>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-grow">
+                                Penyiapan perangkat audio-visual dan jaringan terintegrasi untuk rapat kedinasan di Satbrimob Polda Jabar.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Zoom</span>
+                                <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-blue-500/10 text-blue-300 border border-blue-500/20">Audio Mixer</span>
+                                <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Webcam &amp; TV</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="group rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1 flex flex-col shadow-lg">
+                        <div class="h-48 bg-gradient-to-br from-blue-950 via-slate-900 to-cyan-950 flex items-center justify-center relative overflow-hidden border-b border-slate-800">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(59,130,246,0.2),transparent_60%)]"></div>
+                            <i class="fa-solid fa-network-wired text-6xl text-blue-400/90 group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h4 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors mb-2">
+                                Troubleshooting Jaringan &amp; Audio-Visual
+                            </h4>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-grow">
+                                Diagnosis dan penyelesaian cepat kendala konektivitas (LAN/Wi-Fi), echo mikrofon, dan output HDMI/proyektor.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-blue-500/10 text-blue-300 border border-blue-500/20">LAN / Wi-Fi</span>
+                                <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">HDMI</span>
+                                <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Troubleshooting</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="group rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1 flex flex-col shadow-lg">
+                        <div class="h-48 bg-gradient-to-br from-slate-900 via-indigo-950/60 to-slate-900 flex items-center justify-center relative overflow-hidden border-b border-slate-800">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(34,211,238,0.18),transparent_60%)]"></div>
+                            <i class="fa-solid fa-folder-tree text-6xl text-cyan-400/90 group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h4 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">
+                                Digitalisasi &amp; Manajemen Arsip Urtu
+                            </h4>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-grow">
+                                Pengelolaan alur surat masuk/keluar, disposisi, dan pengarsipan dokumen secara terstruktur dan rahasia.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Pengarsipan</span>
+                                <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Administrasi</span>
+                                <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-300 border border-slate-700">Kerahasiaan</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Bagian Rencana Pengembangan (Goals / Roadmap) -->
+        <section id="roadmap" class="py-20 md:py-28 bg-slate-900/40 border-y border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <h2 class="text-sm font-semibold uppercase tracking-widest text-indigo-400 mb-2">Pengembangan Diri</h2>
+                    <h3 class="font-display text-3xl md:text-4xl font-bold text-white">Rencana Pengembangan</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-2">Target 01</div>
+                        <h4 class="text-lg font-bold text-white mb-2">Administrasi &amp; Konfigurasi Jaringan Lanjutan</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Memperdalam latihan dan pembelajaran mandiri jaringan komputer menjelang Uji Kompetensi Keahlian (UKK).
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-blue-500/40 transition-colors">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2">Target 02</div>
+                        <h4 class="text-lg font-bold text-white mb-2">Konferensi Video &amp; Live Streaming</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Menguasai lebih lanjut aplikasi konferensi video dan perangkat siaran langsung untuk kebutuhan acara daring profesional.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 transition-colors">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-2">Target 03</div>
+                        <h4 class="text-lg font-bold text-white mb-2">Komunikasi Formal &amp; Etika Kerja</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Terus melatih komunikasi formal, kepercayaan diri saat presentasi, dan etika kerja profesional secara berkelanjutan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Bagian Kontak -->
+        <section id="kontak" class="py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <h2 class="text-sm font-semibold uppercase tracking-widest text-indigo-400 mb-2">Mari Terhubung</h2>
+                    <h3 class="font-display text-3xl md:text-4xl font-bold text-white">Hubungi Saya</h3>
+                    <p class="mt-3 text-slate-400 max-w-xl mx-auto">
+                        Jangan ragu untuk mengirim pesan melalui formulir di bawah ini atau terhubung melalui tautan media sosial.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 max-w-5xl mx-auto">
+                    <!-- Kolom Tautan Placeholder -->
+                    <div class="lg:col-span-5">
+                        <div class="p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 space-y-6 h-full">
+                            <h4 class="text-xl font-bold text-white">Tautan Kontak</h4>
+                            <p class="text-sm text-slate-400">
+                                Tautan berikut bersifat sementara (placeholder) dan dapat diganti dengan akun pribadi aktif Anda.
+                            </p>
+
+                            <div class="space-y-4">
+                                <a href="mailto:email@contoh.com" class="flex items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-indigo-500/50 transition-colors group">
+                                    <div class="w-11 h-11 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
+                                        <i class="fa-regular fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">Email</div>
+                                        <div class="text-sm font-medium text-white group-hover:text-indigo-400 transition-colors">email@contoh.com</div>
+                                    </div>
+                                </a>
+
+                                <a href="https://github.com/username-anda" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-indigo-500/50 transition-colors group">
+                                    <div class="w-11 h-11 rounded-lg bg-slate-800 text-white flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
+                                        <i class="fa-brands fa-github"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">GitHub</div>
+                                        <div class="text-sm font-medium text-white group-hover:text-indigo-400 transition-colors">github.com/username-anda</div>
+                                    </div>
+                                </a>
+
+                                <a href="https://linkedin.com/in/username-anda" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-indigo-500/50 transition-colors group">
+                                    <div class="w-11 h-11 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
+                                        <i class="fa-brands fa-linkedin-in"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">LinkedIn</div>
+                                        <div class="text-sm font-medium text-white group-hover:text-indigo-400 transition-colors">linkedin.com/in/username-anda</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Formulir Pesan -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 space-y-5 shadow-lg">
+                            <!-- Notifikasi Inline / Toast -->
+                            <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-lg mt-0.5"></i>
+                                <div>
+                                    <strong class="font-semibold">Pesan berhasil dikirim!</strong>
+                                    <p class="text-emerald-300/80 mt-0.5">Terima kasih telah menghubungi Razzan. Pesan Anda telah diterima (simulasi frontend).</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="nama" class="block text-sm font-medium text-slate-300 mb-1.5">Nama Lengkap</label>
+                                <input 
+                                    type="text" 
+                                    id="nama" 
+                                    name="nama" 
+                                    required 
+                                    placeholder="Masukkan nama Anda"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-300 mb-1.5">Alamat Email</label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    required 
+                                    placeholder="nama@contoh.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="pesan" class="block text-sm font-medium text-slate-300 mb-1.5">Pesan</label>
+                                <textarea 
+                                    id="pesan" 
+                                    name="pesan" 
+                                    rows="4" 
+                                    required 
+                                    placeholder="Tulis pesan Anda di sini..."
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all resize-none"
+                                ></textarea>
+                            </div>
+
+                            <button 
+                                type="submit" 
+                                class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
+                            >
+                                <i class="fa-regular fa-paper-plane"></i>
+                                <span>Kirim Pesan</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-400 text-center sm:text-left">
+                &copy; 2026 <strong class="text-slate-200">Razzan Arsyi Hendrawan</strong>. Dibuat untuk portofolio pribadi.
+            </p>
+            <div class="flex items-center space-x-5 text-slate-400">
+                <a href="https://github.com/username-anda" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-white transition-colors">
+                    <i class="fa-brands fa-github text-lg"></i>
+                </a>
+                <a href="https://linkedin.com/in/username-anda" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-white transition-colors">
+                    <i class="fa-brands fa-linkedin-in text-lg"></i>
+                </a>
+                <a href="mailto:email@contoh.com" aria-label="Email" class="hover:text-white transition-colors">
+                    <i class="fa-regular fa-envelope text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Interaktif -->
+    <script>
+        // Logika Menu Mobile
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Tutup menu mobile otomatis saat tautan diklik
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Logika Pengiriman Formulir Kontak (Simulasi Frontend tanpa alert)
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formSuccess.classList.remove('hidden');
+            contactForm.reset();
+
+            setTimeout(() => {
+                formSuccess.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
